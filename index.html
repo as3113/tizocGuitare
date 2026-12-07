@@ -102,12 +102,13 @@
 
         <h2 class="section-title" data-i18n="contactTitle">Jetzt Probestunde vereinbaren</h2>
         <p class="section-subtitle" data-i18n="contactSubtitle">Lernen wir uns kennen! Die erste Kennenlern-Stunde (30 Min) kostet nur 10 eur.</p>
-        <div class="contact-form"><form id="contact-form">
-            <div class="form-group"><label for="name" data-i18n="nameLabel">Name *</label><input type="text" id="name" required placeholder="Ihr vollständiger Name" data-i18n-placeholder="namePlaceholder"></div>
-            <div class="form-group"><label for="email" data-i18n="emailLabel">E-Mail-Adresse *</label><input type="email" id="email" required placeholder="name@beispiel.at" data-i18n-placeholder="emailPlaceholder"></div>
-            <div class="form-group"><label for="tel" data-i18n="phoneLabel">Telefonnummer</label><input type="tel" id="tel" placeholder="+43 660 ..." data-i18n-placeholder="phonePlaceholder"></div>
-            <div class="form-group"><label for="niveau" data-i18n="levelLabel">Erfahrung / Niveau</label><select id="niveau"><option data-i18n="levelBeginner">Anfänger (Keine Vorkenntnisse)</option><option data-i18n="levelIntermediate">Leicht Fortgeschritten</option><option data-i18n="levelAdvanced">Fortgeschritten / Vorbereitung</option></select></div>
-            <div class="form-group"><label for="message" data-i18n="messageLabel">Nachricht / Wunschtermin</label><textarea id="message" rows="4" placeholder="Hinterlassen Sie mir eine Nachricht..." data-i18n-placeholder="messagePlaceholder"></textarea></div>
+        <div class="contact-form"><form id="contact-form" action="https://formsubmit.co/adrianshas321@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Neue Anfrage für eine Gitarren-Probestunde">
+            <div class="form-group"><label for="name" data-i18n="nameLabel">Name *</label><input type="text" id="name" name="name" required placeholder="Ihr vollständiger Name" data-i18n-placeholder="namePlaceholder"></div>
+            <div class="form-group"><label for="email" data-i18n="emailLabel">E-Mail-Adresse *</label><input type="email" id="email" name="email" required placeholder="name@beispiel.at" data-i18n-placeholder="emailPlaceholder"></div>
+            <div class="form-group"><label for="tel" data-i18n="phoneLabel">Telefonnummer</label><input type="tel" id="tel" name="phone" placeholder="+43 660 ..." data-i18n-placeholder="phonePlaceholder"></div>
+            <div class="form-group"><label for="niveau" data-i18n="levelLabel">Erfahrung / Niveau</label><select id="niveau" name="level"><option data-i18n="levelBeginner">Anfänger (Keine Vorkenntnisse)</option><option data-i18n="levelIntermediate">Leicht Fortgeschritten</option><option data-i18n="levelAdvanced">Fortgeschritten / Vorbereitung</option></select></div>
+            <div class="form-group"><label for="message" data-i18n="messageLabel">Nachricht / Wunschtermin</label><textarea id="message" name="message" rows="4" placeholder="Hinterlassen Sie mir eine Nachricht..." data-i18n-placeholder="messagePlaceholder"></textarea></div>
             <button type="submit" class="cta-btn" style="width: 100%; border: none; cursor: pointer;" data-i18n="submitButton">Probestunde Absenden</button>
         </form></div>
     </section>
@@ -190,6 +191,7 @@
             document.documentElement.lang = language;
             document.querySelectorAll('[data-i18n]').forEach((element) => {
                 const key = element.dataset.i18n;
+                translations[language][key] = translations[language][key] || translations.de[key];
                 element.innerHTML = translations[language][key];
             });
             document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
@@ -201,10 +203,6 @@
             document.title = language === 'de' ? 'Klassischer Gitarrenunterricht Wien | Classical Guitar Studio' : 'Classical Guitar Lessons Vienna | Vienna Guitar Studio';
         }
         languageToggle.addEventListener('click', () => { setLanguage(currentLanguage === 'de' ? 'en' : 'de'); });
-        document.getElementById('contact-form').addEventListener('submit', (event) => {
-            event.preventDefault();
-            alert(translations[currentLanguage].alert);
-        });
     </script>
 </body>
 </html>
